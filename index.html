@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GetQuote</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://fonts.cdnfonts.com/css/switzer" rel="stylesheet" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      .banner-section {
+        padding: 200px 0 216px;
+        background-image: url("/Simplified\ GRC..jpg");
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+        position: relative;
+      }
+      .banner-section::before {
+        position: absolute;
+        content: "";
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        background: rgba(0, 0, 0, 50%);
+        z-index: 0;
+      }
+      .banner-section .section-wrapper {
+        position: relative;
+        z-index: 1;
+      }
+      .banner-section .heading-container {
+        text-align: center;
+      }
+      .banner-section .heading-container h1 {
+        color: white;
+        font-family: Geist, sans-serif;
+        font-size: 60px;
+        font-weight: 600;
+        letter-spacing: -3px;
+        line-height: 0.9667;
+      }
+
+      .cta_section {
+        padding: 80px 0;
+      }
+      .cta_section .section-wrapper {
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .cta_section .content-container {
+        margin: 0 15px;
+        text-align: center;
+      }
+      .cta_section .sub-heading-container {
+        padding: 0 0 16px;
+      }
+      .cta_section .sub-heading-container h6 {
+        color: #3a5a7a;
+        font-family: Geist, sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .cta_section .heading-container {
+        padding: 0 0 16px;
+      }
+      .cta_section .heading-container h3 {
+        color: #2a3a52;
+        font-size: 36px;
+        letter-spacing: -1.44px;
+        font-family: Geist, sans-serif;
+        font-weight: 600;
+      }
+      .cta_section .description-container p {
+        font-family: "Switzer";
+        padding: 0 0 24px;
+        font-size: 18px;
+        letter-spacing: 0.5px;
+        color: #3a5a7a;
+      }
+      .cta_section a.cta_button {
+        background-color: #715fef;
+        clip-path: polygon(
+          14px 0,
+          calc(100% - 14px) 0,
+          100% 50%,
+          calc(100% - 14px) 100%,
+          0 100%
+        );
+        color: #fff;
+        padding: 14px 24px;
+        transition: all 0.3s ease-in-out;
+        text-decoration: none;
+        font-size: 18px;
+        font-family: "Switzer";
+        display: inline-block;
+      }
+
+      .content-section {
+        background-color: #f5f5f7;
+        padding: 80px 0;
+      }
+      .content-section .section-wrapper {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+     
+        align-items: flex-start;
+        gap: 60px;
+        padding: 0 20px;
+
+      }
+      .content-section .content-container {
+      
+        padding-top:0;
+        padding-left: 0;
+        padding-right:30px ;
+        padding-bottom: 0;
+      }
+      .content-section .heading-container h1 {
+        font-size: 60px; /* 48px tbkrna hai  jb max width 999px ho */
+        letter-spacing: -3px;
+        line-height: 0.9667;
+        color: #000;
+        font-family: Geist, sans-serif;
+        font-style: normal;
+        font-weight: 600;
+        text-decoration: none;
+        text-transform: none;
+        word-break: break-word;
+        margin: 0 0 1.25rem;
+      }
+      .content-section .sub-heading-container h6 {
+       
+        font-size: 20px;
+        letter-spacing: -0.48px;
+        line-height: 1.1;
+        color: #000;
+        font-family: Geist, sans-serif;
+        font-style: normal;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        text-decoration: none;
+        text-transform: none;
+        word-break: break-word;
+      }
+      .content-section .description-container p {
+       
+        font-size: 18px;
+        letter-spacing: 0.5px;
+        line-height: 1.4;
+        color: #000;
+        font-family: "Switzer";
+        text-decoration: none;
+        text-transform: none;
+        font-weight: 500;
+        /* word-break: break-all; */
+        margin-top: 12px;
+      }
+       .form-card {
+ 
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, .1);
+  width: 100%;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group.full {
+  grid-column: span 2;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-family: Geist, sans-serif;
+  font-size: 18px;
+}
+
+input, textarea {
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  background-color: #f5f5f7;
+}
+
+textarea {
+  height: 140px;
+  resize: none;
+  background-color: #f5f5f7;
+}
+
+
+.file-box {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 20px;
+
+}
+  .file-box label.file-btn{
+    margin-left: 15px;
+    margin-right: 15px;
+    padding-top: 10px;
+  }
+  
+.file-box input {
+  display: none;
+}
+
+.file-btn {
+  background: #3c2fac;
+  color: #fff;
+  padding: 10px 20px;
+  
+  display: inline-block;
+  cursor: pointer;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* Submit Button */
+.submit-btn {
+  margin-top: 20px;
+  background: #715fef;
+  color: #fff;
+  border: none;
+  padding: 14px 30px;
+  font-size: 16px;
+  cursor: pointer;
+  clip-path: polygon(
+    14px 0,
+    calc(100% - 14px) 0,
+    100% 50%,
+    calc(100% - 14px) 100%,
+    0 100%
+  );
+}
+ 
+.testimonial_section .section-wrapper{
+     max-width: 1200px;
+        margin: 0 auto;
+        padding: 10px;
+        
+}
+.testimonial_section .testimonial_section_heading{
+                             color: #000;
+                             font-family: Geist, sans-serif;
+                             font-size: 36px;
+                             font-style: normal;
+                             letter-spacing: -1.44px;
+                             line-height: 1;
+                             font-weight: 600;
+                             text-decoration: none;
+                             text-transform: none;
+                             word-break: break-word;
+                             text-align: center;
+} 
+.testimonial_section {
+  padding: 80px 0;
+}
+
+.testimonial_section_heading {
+  font-size: 36px;
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+/* GRID */
+.testimonial_section_grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+/* CARD */
+.testimonial_card {
+  background: #e4dffe;
+  padding: 32px;
+  border-radius: 16px;
+  transition: 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction:column ;
+  justify-content: space-between;
+  gap: 30px;
+}
+.testimonial_card::after {
+  content: "";
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 180px;
+  height: 180px;
+
+  background-image: url('/Testimonial\ vector.png'); 
+  background-size: contain;
+  background-repeat: no-repeat;
+
+  opacity: 1; 
+  z-index: 0;
+  pointer-events: none;
+}
+.testimonial_card > * {
+  position: relative;
+  z-index: 1;
+}
+.testimonial_quote p {
+  font-size: 24px;
+  line-height: 1.04167;
+  letter-spacing: -.432px;
+  margin-bottom: 100px;
+  font-weight: 500;
+  font-style: normal;
+  font-family: Geist, sans-serif;
+}
+
+
+.testimonial_user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.testimonial_user h4 {
+  font-size: 20px;
+  letter-spacing: -.48px;
+  line-height: 1.1;
+  margin: 0;
+  color: #000;
+    font-family: Geist, sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    text-decoration: none;
+    text-transform: none;
+    word-break: break-word;
+}
+
+.testimonial_user span {
+  font-size: 16px;
+    font-family: Switzer;
+    font-weight: 400;
+    text-decoration: none;
+    text-transform: none;
+
+  
+}
+
+@media (max-width: 999px){
+  .testimonial_section_grid {
+    grid-template-columns: 1fr;
+  }
+}
+  @media(max-width:999px){
+    .content-section .section-wrapper{
+                 flex-direction: column;
+                 align-items: flex-start;
+                 gap: 30px;
+}
+  }
+  @media(max-width:999px){
+    .content-section .content-container{
+         width: 100%;
+         padding-right: 0px;
+
+    }
+    .content-section .content-container .heading-container h1{
+           font-size: 40px;
+    }
+    .content-section .description-container p{
+                max-width: 100%;
+    }
+  }
+  @media(max-width:999px){
+             .content-section .form-grid{
+                     grid-template-columns: 1fr;
+                     gap: 16px;
+             }
+  }
+
+  @media (max-width: 999px){
+  .form-group.full {
+    grid-column: span 1;
+  }
+}
+  
+    </style>
+  </head>
+  <body>
+    <section class="banner-section">
+      <div class="section-wrapper">
+        <div class="heading-container">
+          <h1>Have any Query? We would love to help you.</h1>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta_section">
+      <div class="section-wrapper">
+        <div class="content-container">
+          <div class="sub-heading-container"><h6>Connect With Us</h6></div>
+          <div class="heading-container">
+            <h3>Custom Web Plans That Help You Win Online</h3>
+          </div>
+          <div class="description-container">
+            <p>
+              To stay ahead, your business needs more than basic tech—it needs
+              direction. When you contact Web Development Agency pros like us,
+              you get strategy, tools, and talent tailored for real growth and
+              better customer results.
+            </p>
+          </div>
+          <div class="primary_button">
+            <a class="cta_button" href="">Get Started</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="content-section">
+      <div class="section-wrapper">
+        <!-- LEFT -->
+        <div class="content-container">
+          <div class="heading-container">
+            <h1>Get A Quote</h1>
+          </div>
+          <div class="sub-heading-container">
+            <h6>Let's Start a Conversation</h6>
+          </div>
+          <div class="description-container">
+            <p>
+              Engage with our experts to explore how Universal can transform
+              your online presence. Reach out today and embark on your digital
+              journey.
+            </p>
+          </div>
+        </div>
+
+        <!-- RIGHT: FORM CARD -->
+      <div class="form-card">
+  <div class="form-grid">
+
+    <div class="form-group">
+      <label>First Name</label>
+      <input type="text">
+    </div>
+
+    <div class="form-group">
+      <label>Email <span style="color:red">*</span></label>
+      <input type="email">
+    </div>
+
+    <div class="form-group">
+      <label>No Of Pages</label>
+      <input type="text">
+    </div>
+
+    <div class="form-group">
+      <label>Link Of Your Design</label>
+      <div class="file-box">
+        <span>No file chosen</span><br>  <br> <br>
+        <label class="file-btn">
+          Choose File
+          <input type="file">
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group full">
+      <label>Project Brief</label>
+      <textarea></textarea>
+    </div>
+
+  </div>
+
+  <button class="submit-btn">Submit</button>
+</div>
+      </div>
+    </section >
+
+    <section class="testimonial_section">
+             <div class="section-wrapper">
+                     <div class="section_heading">
+                             <h3 class="testimonial_section_heading">Hear From Our Customers</h3>
+                     </div>
+ <div class="testimonial_section_grid">
+
+  <!-- Card 1 -->
+  <div class="testimonial_card">
+    <div class="testimonial_quote">
+      <p>“Reduced compliance reporting time by 60% using MetricStream + custom accelerators.”</p>
+    </div>
+
+    <div class="testimonial_user">
+      <img src="./Polygon 1.svg" />
+      <div>
+        <h4>Grant Hatfield</h4>
+        <span>Creative Lead & Developer</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="testimonial_card">
+    <div class="testimonial_quote">
+      <p>“Streamlined AML alert management, saving 40% in operational costs.”</p>
+    </div>
+
+    <div class="testimonial_user">
+      <img src="/Peeter Walker.svg" />
+      <div>
+        <h4>Peeter Walker</h4>
+        <span>Owner & CEO</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+    </section>
+  </body>
+</html>
